@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Student List</title>
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+        integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+        crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+  <h1>Student List</h1>
+  <hr>
+
+  <!-- Optional: Show error message if present -->
+  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>#</th>
+      <th>First Name</th>
+      <th>View</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student, iterStat : ${students}">
+      <td th:text="${iterStat.count}"></td>
+      <td th:text="${student.firstName}"></td>
+      <td>
+        <a th:href="@{'/students/' + ${student.firstName}}" class="btn btn-primary btn-sm">View</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{/students/new}" class="btn btn-success">Add New Student</a>
+</div>
+</body>
+</html>

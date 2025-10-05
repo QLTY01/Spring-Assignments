@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 th:text="${course.courseName}"></h2>
+    <p><strong>Code:</strong> <span th:text="${course.code}"></span></p>
+
+    <h4>Students Enrolled</h4>
+    <ul>
+        <li th:each="student : ${course.students}"
+            th:text="${student.firstName + ' ' + student.lastName}">
+        </li>
+    </ul>
+
+    <a th:href="@{/courses/all}" class="btn btn-secondary">Back</a>
+</div>
+</body>
+</html>

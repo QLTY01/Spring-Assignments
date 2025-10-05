@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Courses</title>
+</head>
+<body>
+<h1>Courses</h1>
+<a href="/courses/new">Create New Course</a>
+
+<ul>
+    <li th:each="course : ${courses}">
+        <span th:text="${course.name}"></span> -
+        <span th:text="${course.description}"></span>
+    </li>
+</ul>
+</body>
+</html>

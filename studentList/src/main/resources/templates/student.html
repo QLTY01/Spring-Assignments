@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Student</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Register New Student</h2>
+
+    <form th:action="@{/students}" th:object="${student}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" th:field="*{firstName}" class="form-control" placeholder="Enter first name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" th:field="*{lastName}" class="form-control" placeholder="Enter last name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input type="number" th:field="*{age}" class="form-control" placeholder="Enter age" min="10" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Level</label>
+            <input type="text" th:field="*{level}" class="form-control" placeholder="Enter level (e.g. 300)">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" th:field="*{department}" class="form-control" placeholder="Enter department">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Select Course(s)</label>
+            <select multiple th:field="*{courses}" class="form-select">
+                <option th:each="course : ${courses}"
+                        th:value="${course.id}"
+                        th:text="${course.courseName}">
+                </option>
+            </select>
+            <small class="text-muted">Hold Ctrl (or Cmd ⌘ on Mac) to select multiple courses</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Student</button>
+
+    </form>
+
+    <div class="text-center mt-3">
+        <a th:href="@{/students/all}" class="btn btn-link">Back to Students List</a>
+    </div>
+</div>
+</body>
+</html>
